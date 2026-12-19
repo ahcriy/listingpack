@@ -3,8 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ListingPack — Batch Resize, Compress, Rename & ZIP Product Photos</title>
-  <meta name="description" content="Prepare product photos for Amazon, Etsy, Shopify & eBay in one click. Batch resize with white padding, convert to WebP/JPG, rename for SEO, and download as ZIP. 100% local in your browser." />
+  <title>ListingPack — Free Batch Product Photo Resizer, White Pad, WebP & SEO Renamer</title>
+  <meta name="description" content="Prepare product photos for Amazon, Etsy, Shopify & eBay in one click. Batch resize with white padding, compress to WebP/JPG, SEO-rename files, and export ZIPs. 100% private in your browser — no upload." />
+  <meta name="keywords" content="etsy image resizer no upload, amazon product photo resizer 2000x2000, batch white padding tool, shopify image optimizer browser, bulk rename product photos seo" />
+  <link rel="canonical" href="https://listingpack.angus81003.workers.dev/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ListingPack — Batch Resize, White Pad, Rename & Compress Product Photos" />
+  <meta property="og:description" content="Turn raw phone photos into Amazon, Etsy, Shopify & eBay listing-ready images in seconds. 100% client-side, zero uploads." />
+  <meta property="og:url" content="https://listingpack.angus81003.workers.dev/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ListingPack — Browser-Side Product Photo Optimizer" />
+  <meta name="twitter:description" content="Resize, pad to white background, convert to WebP/JPG, and SEO-rename product photos locally with zero server uploads." />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ListingPack",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://listingpack.angus81003.workers.dev/",
+    "description": "A 100% client-side batch product photo processor for Amazon, Etsy, Shopify, and eBay sellers. Resize with white padding, compress to WebP or JPEG, and SEO-rename files locally without uploading.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <!-- Structured Data: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are my product photos uploaded to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. ListingPack runs 100% locally inside your web browser using the HTML5 Canvas API. Your unpublished product photos never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the best image size for Amazon, Etsy, and Shopify listings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Amazon and Shopify work best with 2000×2000 px (1:1 square) images for crisp zoom. eBay recommends 1600×1600 px (1:1). Etsy listings perform well at 2000×1500 px (4:3), and Instagram feed posts use 1080×1350 px (4:5)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why use Pad (White BG) instead of Crop?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "White padding fits your entire product inside the exact marketplace aspect ratio without cutting off handles, edges, or packaging labels, which helps meet Amazon main-image white background requirements."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I export product photos as WebP or JPEG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "WebP offers smaller file sizes with sharp quality, making Shopify storefronts load faster. JPEG is universally accepted by every marketplace and older upload form."
+        }
+      }
+    ]
+  }
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
@@ -31,7 +103,7 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-5 py-10 space-y-8">
+  <main class="max-w-6xl mx-auto px-5 py-10 space-y-12">
     <!-- Hero -->
     <section class="text-center max-w-2xl mx-auto space-y-3">
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
@@ -52,376 +124,4 @@
           <div class="space-y-1.5">
             <div class="mx-auto w-11 h-11 rounded-full bg-slate-800 flex items-center justify-center text-amber-400">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-              </svg>
-            </div>
-            <p class="text-sm font-medium text-white">Drop product images here</p>
-            <p class="text-xs text-slate-400">JPG, PNG, WebP — multiple files supported</p>
-          </div>
-          <p id="fileCountLabel" class="mt-3 text-xs text-amber-300 font-mono"></p>
-        </div>
-
-        <!-- Settings Panel -->
-        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-5 space-y-4">
-          <div>
-            <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-1.5">Marketplace Preset</label>
-            <select id="presetSelect" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
-              <option value="amazon">Amazon / Shopify — 2000 × 2000 (1:1)</option>
-              <option value="ebay">eBay — 1600 × 1600 (1:1)</option>
-              <option value="etsy">Etsy Listing — 2000 × 1500 (4:3)</option>
-              <option value="instagram">Instagram / Social — 1080 × 1350 (4:5)</option>
-            </select>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-1.5">Fit Mode</label>
-              <select id="fitMode" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
-                <option value="contain">Pad (White BG)</option>
-                <option value="cover">Crop (Fill Frame)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-1.5">Format</label>
-              <select id="formatSelect" class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
-                <option value="image/webp">WebP (Smallest)</option>
-                <option value="image/jpeg">JPEG (Universal)</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <label class="font-medium text-slate-400 uppercase tracking-wider">Compression Quality</label>
-              <span id="qualityVal" class="text-amber-400 font-mono">82%</span>
-            </div>
-            <input id="qualityRange" type="range" min="40" max="98" value="82" class="w-full accent-amber-500" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-1.5">SEO File Name Prefix</label>
-            <input id="namePrefix" type="text" value="product-photo" placeholder="e.g. ceramic-mug-blue"
-                   class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" />
-            <p class="text-[11px] text-slate-500 mt-1">Outputs as: <span id="namePreview" class="font-mono text-slate-400">product-photo-01.webp</span></p>
-          </div>
-
-          <div class="pt-1 border-t border-slate-800/80 space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="text-xs font-medium text-slate-300">Add Text Watermark <span class="text-amber-400">(Pro)</span></label>
-              <input id="wmToggle" type="checkbox" class="w-4 h-4 accent-amber-500" />
-            </div>
-            <input id="wmText" type="text" placeholder="© YourBrand" disabled
-                   class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-1.5 text-xs text-white disabled:opacity-40 focus:outline-none focus:border-amber-500" />
-          </div>
-
-          <button id="processBtn" disabled class="w-full py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-semibold text-sm transition cursor-pointer disabled:cursor-not-allowed">
-            Process & Download
-          </button>
-
-          <p id="statusMsg" class="text-xs text-slate-400 min-h-[1rem]"></p>
-        </div>
-
-        <div class="text-xs text-slate-400 bg-slate-900/40 border border-slate-800/80 rounded-lg px-4 py-3 flex items-start gap-2.5">
-          <span class="text-amber-400 font-bold">i</span>
-          <span>Free plan processes up to <strong>5 images</strong> per batch (individual download). Pro unlocks <strong>unlimited batch size, one-click ZIP export, and watermarks</strong>.</span>
-        </div>
-      </div>
-
-      <!-- Right: Live Preview -->
-      <div class="lg:col-span-7 bg-slate-900/60 border border-slate-800 rounded-xl p-5 flex flex-col gap-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-slate-200">Batch Queue Preview</h2>
-          <button id="clearBtn" class="hidden text-xs text-slate-400 hover:text-rose-400 transition">Clear all</button>
-        </div>
-
-        <div id="emptyState" class="flex-1 min-h-[340px] bg-slate-950 border border-slate-800 rounded-lg flex flex-col items-center justify-center text-xs text-slate-500 gap-2 p-6 text-center">
-          <p>Drop a few product photos on the left to preview how they will be framed.</p>
-        </div>
-
-        <div id="previewGrid" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[480px] overflow-y-auto pr-1"></div>
-
-        <div class="grid grid-cols-3 gap-3 text-center pt-1">
-          <div class="bg-slate-950 border border-slate-800 rounded-lg py-2.5">
-            <p class="text-[11px] uppercase tracking-wider text-slate-500">Queued</p>
-            <p id="statCount" class="text-base font-semibold text-white">0</p>
-          </div>
-          <div class="bg-slate-950 border border-slate-800 rounded-lg py-2.5">
-            <p class="text-[11px] uppercase tracking-wider text-slate-500">Output Size</p>
-            <p id="statDim" class="text-base font-semibold text-white">2000×2000</p>
-          </div>
-          <div class="bg-slate-950 border border-slate-800 rounded-lg py-2.5">
-            <p class="text-[11px] uppercase tracking-wider text-slate-500">Original Total</p>
-            <p id="statSize" class="text-base font-semibold text-white">0 MB</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Value Props -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-slate-800/80">
-      <div class="space-y-1">
-        <h3 class="text-sm font-semibold text-white">Zero Upload Latency</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">Everything runs on your own device. Process 30 high-res phone photos in seconds with zero server wait time.</p>
-      </div>
-      <div class="space-y-1">
-        <h3 class="text-sm font-semibold text-white">Smart White Padding</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">Never accidentally crop off handles, edges, or packaging labels. Fit any product cleanly onto Amazon-ready 1:1 white frames.</p>
-      </div>
-      <div class="space-y-1">
-        <h3 class="text-sm font-semibold text-white">SEO-Ready Naming</h3>
-        <p class="text-xs text-slate-400 leading-relaxed">Stop uploading <span class="font-mono">IMG_4829.HEIC</span>. Auto-sequence filenames with your target product keyword in one step.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="max-w-6xl mx-auto px-5 py-8 text-center text-xs text-slate-500">
-    ListingPack © 2026 · Built for Etsy, Shopify, Amazon & eBay Sellers
-  </footer>
-
-  <!-- Pro Modal -->
-  <div id="proModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl">
-      <div class="flex items-start justify-between">
-        <div>
-          <h3 class="text-lg font-bold text-white">Unlock ListingPack Pro</h3>
-          <p class="text-xs text-slate-400 mt-0.5">One-time payment. No monthly subscription.</p>
-        </div>
-        <button id="closeProBtn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-
-      <ul class="space-y-2 text-sm text-slate-300">
-        <li>✓ Unlimited images per batch</li>
-        <li>✓ One-click ZIP export with SEO-renamed files</li>
-        <li>✓ Custom corner text watermark on all images</li>
-        <li>✓ Lifetime browser access & future marketplace presets</li>
-      </ul>
-
-      <a id="buyLink" href="#" target="_blank" rel="noopener"
-         class="block w-full text-center py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
-        Get Lifetime License — $9 USD
-      </a>
-
-      <p class="text-[11px] text-center text-slate-500">Checkout activates as soon as our validation test concludes.</p>
-    </div>
-  </div>
-
-  <script>
-    const FREE_LIMIT = 5;
-    const PRESETS = {
-      amazon: { w: 2000, h: 2000, label: '2000×2000' },
-      ebay: { w: 1600, h: 1600, label: '1600×1600' },
-      etsy: { w: 2000, h: 1500, label: '2000×1500' },
-      instagram: { w: 1080, h: 1350, label: '1080×1350' }
-    };
-
-    const state = {
-      files: [],
-      isPro: localStorage.getItem('listingpack_pro') === 'true'
-    };
-
-    const $ = id => document.getElementById(id);
-
-    function sanitizePrefix(str) {
-      return (str || 'product-photo')
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9-_]+/g, '-')
-        .replace(/^-+|-+$/g, '') || 'product-photo';
-    }
-
-    function updateNamePreview() {
-      const ext = $('formatSelect').value === 'image/webp' ? 'webp' : 'jpg';
-      $('namePreview').textContent = `${sanitizePrefix($('namePrefix').value)}-01.${ext}`;
-    }
-
-    function renderGrid() {
-      const grid = $('previewGrid');
-      const empty = $('emptyState');
-      const preset = PRESETS[$('presetSelect').value];
-      $('statDim').textContent = preset.label;
-      $('statCount').textContent = state.files.length;
-
-      const totalBytes = state.files.reduce((sum, f) => sum + f.size, 0);
-      $('statSize').textContent = (totalBytes / (1024 * 1024)).toFixed(2) + ' MB';
-
-      if (!state.files.length) {
-        grid.classList.add('hidden');
-        empty.classList.remove('hidden');
-        $('clearBtn').classList.add('hidden');
-        $('processBtn').disabled = true;
-        $('fileCountLabel').textContent = '';
-        return;
-      }
-
-      grid.classList.remove('hidden');
-      empty.classList.add('hidden');
-      $('clearBtn').classList.remove('hidden');
-      $('processBtn').disabled = false;
-      $('fileCountLabel').textContent = `${state.files.length} image(s) queued`;
-
-      const fit = $('fitMode').value === 'contain' ? 'object-contain bg-white' : 'object-cover bg-slate-900';
-      const ratioStyle = `aspect-ratio: ${preset.w} / ${preset.h};`;
-
-      grid.innerHTML = '';
-      state.files.forEach((file, i) => {
-        const url = URL.createObjectURL(file);
-        const card = document.createElement('div');
-        card.className = 'bg-slate-950 border border-slate-800 rounded-lg overflow-hidden flex flex-col';
-        card.innerHTML = `
-          <div style="${ratioStyle}" class="w-full overflow-hidden flex items-center justify-center">
-            <img src="${url}" alt="" class="w-full h-full ${fit}" />
-          </div>
-          <div class="px-2 py-1.5 flex items-center justify-between gap-1">
-            <span class="text-[10px] font-mono text-slate-400 truncate">#${String(i + 1).padStart(2, '0')} · ${file.name}</span>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function addFiles(fileList) {
-      const imgs = Array.from(fileList).filter(f => f.type.startsWith('image/'));
-      if (!imgs.length) return;
-      state.files.push(...imgs);
-      $('statusMsg').textContent = `Added ${imgs.length} image(s). Ready to process.`;
-      $('statusMsg').className = 'text-xs text-emerald-400 min-h-[1rem]';
-      renderGrid();
-    }
-
-    function loadImage(file) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = URL.createObjectURL(file);
-      });
-    }
-
-    async function renderToBlob(file, preset, fitMode, format, quality, wmText) {
-      const img = await loadImage(file);
-      const canvas = document.createElement('canvas');
-      canvas.width = preset.w;
-      canvas.height = preset.h;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      const scaleContain = Math.min(canvas.width / img.width, canvas.height / img.height);
-      const scaleCover = Math.max(canvas.width / img.width, canvas.height / img.height);
-      const scale = fitMode === 'contain' ? scaleContain : scaleCover;
-
-      const drawW = img.width * scale;
-      const drawH = img.height * scale;
-      const dx = (canvas.width - drawW) / 2;
-      const dy = (canvas.height - drawH) / 2;
-
-      ctx.drawImage(img, dx, dy, drawW, drawH);
-
-      if (wmText) {
-        const fontSize = Math.max(24, Math.round(canvas.width * 0.025));
-        ctx.font = `600 ${fontSize}px sans-serif`;
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'bottom';
-        ctx.fillStyle = 'rgba(0,0,0,0.28)';
-        ctx.fillText(wmText, canvas.width - 32, canvas.height - 28);
-      }
-
-      return new Promise(resolve => canvas.toBlob(resolve, format, quality));
-    }
-
-    // Events
-    const dropZone = $('dropZone');
-    dropZone.addEventListener('click', () => $('fileInput').click());
-    $('fileInput').addEventListener('change', e => addFiles(e.target.files));
-    ['dragover', 'dragenter'].forEach(ev => dropZone.addEventListener(ev, e => {
-      e.preventDefault();
-      dropZone.classList.add('drop-active');
-    }));
-    ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => {
-      e.preventDefault();
-      dropZone.classList.remove('drop-active');
-    }));
-    dropZone.addEventListener('drop', e => addFiles(e.dataTransfer.files));
-
-    $('presetSelect').addEventListener('change', renderGrid);
-    $('fitMode').addEventListener('change', renderGrid);
-    $('formatSelect').addEventListener('change', updateNamePreview);
-    $('namePrefix').addEventListener('input', updateNamePreview);
-    $('qualityRange').addEventListener('input', e => $('qualityVal').textContent = e.target.value + '%');
-
-    $('wmToggle').addEventListener('change', () => {
-      if (!state.isPro && $('wmToggle').checked) {
-        $('wmToggle').checked = false;
-        $('proModal').classList.remove('hidden');
-        return;
-      }
-      $('wmText').disabled = !$('wmToggle').checked;
-    });
-
-    $('clearBtn').addEventListener('click', () => {
-      state.files = [];
-      $('statusMsg').textContent = '';
-      renderGrid();
-    });
-
-    $('processBtn').addEventListener('click', async () => {
-      if (!state.files.length) return;
-      if (!state.isPro && state.files.length > FREE_LIMIT) {
-        $('statusMsg').textContent = `Free plan processes up to ${FREE_LIMIT} images. Upgrade to Pro for unlimited batch + ZIP.`;
-        $('statusMsg').className = 'text-xs text-amber-400 min-h-[1rem]';
-        $('proModal').classList.remove('hidden');
-        return;
-      }
-
-      const preset = PRESETS[$('presetSelect').value];
-      const fitMode = $('fitMode').value;
-      const format = $('formatSelect').value;
-      const ext = format === 'image/webp' ? 'webp' : 'jpg';
-      const quality = Number($('qualityRange').value) / 100;
-      const prefix = sanitizePrefix($('namePrefix').value);
-      const wmText = state.isPro && $('wmToggle').checked ? $('wmText').value.trim() : '';
-
-      $('processBtn').disabled = true;
-      $('statusMsg').textContent = 'Processing images locally...';
-      $('statusMsg').className = 'text-xs text-amber-300 min-h-[1rem]';
-
-      try {
-        if (state.isPro) {
-          const zip = new JSZip();
-          for (let i = 0; i < state.files.length; i++) {
-            const blob = await renderToBlob(state.files[i], preset, fitMode, format, quality, wmText);
-            const filename = `${prefix}-${String(i + 1).padStart(2, '0')}.${ext}`;
-            zip.file(filename, blob);
-          }
-          const zipBlob = await zip.generateAsync({ type: 'blob' });
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(zipBlob);
-          a.download = `${prefix}-${$('presetSelect').value}.zip`;
-          a.click();
-          $('statusMsg').textContent = `Downloaded ${a.download} (${state.files.length} files).`;
-        } else {
-          for (let i = 0; i < state.files.length; i++) {
-            const blob = await renderToBlob(state.files[i], preset, fitMode, format, quality, '');
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `${prefix}-${String(i + 1).padStart(2, '0')}.${ext}`;
-            a.click();
-          }
-          $('statusMsg').textContent = `Downloaded ${state.files.length} individual image(s). Pro unlocks one-click ZIP.`;
-        }
-        $('statusMsg').className = 'text-xs text-emerald-400 min-h-[1rem]';
-      } catch (err) {
-        $('statusMsg').textContent = 'Error processing images: ' + err.message;
-        $('statusMsg').className = 'text-xs text-rose-400 min-h-[1rem]';
-      } finally {
-        $('processBtn').disabled = false;
-      }
-    });
-
-    $('openProBtn').addEventListener('click', () => $('proModal').classList.remove('hidden'));
-    $('closeProBtn').addEventListener('click', () => $('proModal').classList.add('hidden'));
-    updateNamePreview();
-  </script>
-</body>
-</html>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16
